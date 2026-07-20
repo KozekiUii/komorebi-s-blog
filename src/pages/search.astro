@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/pages.css";
+---
+
+<BaseLayout title="搜索" description="在公开技术笔记中进行全文搜索。">
+  <section class="search-panel glass-panel" data-pagefind-ignore>
+    <header class="page-heading">
+      <h1>搜索文章</h1>
+      <p>输入标题、标签或正文中的关键词。</p>
+    </header>
+    <label for="search-input">搜索文章</label>
+    <input id="search-input" type="search" autocomplete="off" placeholder="例如：设备树" />
+    <p id="search-status" class="search-status" role="status">输入至少两个字符开始搜索。</p>
+    <div id="search-results" class="search-results"></div>
+  </section>
+  <script src="../scripts/search.ts"></script>
+</BaseLayout>

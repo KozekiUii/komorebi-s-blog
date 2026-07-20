@@ -1,0 +1,19 @@
+:root {
+  --accent: #73d7df;
+  --accent-strong: #a7f0f1;
+  --text: #edf4f1;
+  --text-muted: #afbfbd;
+  --surface: 10 21 30;
+  --surface-strong: 9 18 27;
+  --border: rgb(207 232 228 / 0.18);
+  --border-strong: rgb(115 215 223 / 0.42);
+  --shadow: 0 22px 70px rgb(1 10 15 / 0.34);
+  --radius-panel: 16px;
+  --radius-control: 10px;
+  --font-body: "Segoe UI Variable", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --layer-background: -1;
+  --layer-content: 1;
+  --layer-header: 10;
+  color-scheme: dark;
+}

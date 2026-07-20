@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { getPublishedPosts, getRelatedPosts } from "../../lib/content/posts";
+
+export async function getStaticPaths() {
+  const posts = getPublishedPosts(await getCollection("posts"));
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props;
+const { Content, headings } = await render(post);
+const index = posts.findIndex((item) => item.data.slug === post.data.slug);
+const readingMinutes = Math.max(1, Math.ceil((post.body?.length ?? 0) / 500));
+const previous = posts[index + 1];
+const next = index > 0 ? posts[index - 1] : undefined;
+const related = getRelatedPosts(post, posts, 3);
+---
+
+<ArticleLayout
+  data={post.data}
+  headings={headings}
+  readingMinutes={readingMinutes}
+  related={related}
+  previous={previous}
+  next={next}
+>
+  <Content />
+</ArticleLayout>

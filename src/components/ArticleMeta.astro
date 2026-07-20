@@ -1,0 +1,20 @@
+---
+import type { ArticleData } from "../lib/content/types";
+import { categoryLabels } from "../lib/content/types";
+
+interface Props {
+  data: ArticleData;
+  readingMinutes: number;
+}
+
+const { data, readingMinutes } = Astro.props;
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric" }).format(date);
+---
+
+<div class="article-meta">
+  <a href={`/categories/${data.category}/`}>{categoryLabels[data.category]}</a>
+  <time datetime={data.published.toISOString()}>{formatDate(data.published)}</time>
+  {data.updated && <span>更新于 {formatDate(data.updated)}</span>}
+  <span>约 {readingMinutes} 分钟</span>
+</div>

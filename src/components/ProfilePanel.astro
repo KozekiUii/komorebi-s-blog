@@ -1,0 +1,22 @@
+---
+import { siteConfig } from "../../site.config";
+import { categoryLabels } from "../lib/content/types";
+---
+
+<aside class="profile-panel glass-panel" aria-label="博客介绍">
+  <div class="profile-avatar" role="img" aria-label="博客背景图局部"></div>
+  <div>
+    <h1>{siteConfig.author}</h1>
+    <p>{siteConfig.description}</p>
+  </div>
+  <nav class="category-nav" aria-label="文章分类">
+    {Object.entries(categoryLabels).map(([category, label]) => (
+      <a href={`/categories/${category}/`}>{label}</a>
+    ))}
+  </nav>
+  <div class="profile-links">
+    <a href="/about/">关于本站</a>
+    {siteConfig.githubUrl && <a href={siteConfig.githubUrl}>GitHub</a>}
+    {siteConfig.siteUrl && <a href="/rss.xml">RSS</a>}
+  </div>
+</aside>

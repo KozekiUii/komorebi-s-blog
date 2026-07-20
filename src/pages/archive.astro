@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostList from "../components/PostList.astro";
+import { getPublishedPosts } from "../lib/content/posts";
+import "../styles/pages.css";
+
+const posts = getPublishedPosts(await getCollection("posts"));
+const groups = new Map<string, typeof posts>();
+for (const post of posts) {
+  const date = post.data.updated ?? post.data.published;
+  const key = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long" }).format(date);
+  groups.set(key, [...(groups.get(key) ?? []), post]);
+}
+---
+
+<BaseLayout title="文章归档" description="按时间查看所有公开技术笔记。">
+  <section class="listing-panel glass-panel">
+    <header class="page-heading">
+      <h1>文章归档</h1>
+      <p>按最近更新时间整理全部公开笔记。</p>
+    </header>
+    <div class="archive-groups">
+      {[...groups].map(([period, periodPosts]) => (
+        <section>
+          <h2>{period}</h2>
+          <PostList posts={periodPosts} />
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

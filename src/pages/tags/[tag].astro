@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import ListingLayout from "../../layouts/ListingLayout.astro";
+import { getPublishedPosts } from "../../lib/content/posts";
+
+export async function getStaticPaths() {
+  const posts = getPublishedPosts(await getCollection("posts"));
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<ListingLayout
+  title={`#${tag}`}
+  description={`使用 ${tag} 标签的公开技术笔记。`}
+  posts={posts}
+/>

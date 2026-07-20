@@ -1,0 +1,25 @@
+---
+import "../styles/pages.css";
+import BaseLayout from "./BaseLayout.astro";
+import PostList from "../components/PostList.astro";
+import type { ArticleRecord } from "../lib/content/types";
+
+interface Props {
+  title: string;
+  description: string;
+  posts: ArticleRecord[];
+  emptyMessage?: string;
+}
+
+const { title, description, posts, emptyMessage } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="listing-panel glass-panel">
+    <header class="page-heading">
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <PostList posts={posts} emptyMessage={emptyMessage} />
+  </section>
+</BaseLayout>

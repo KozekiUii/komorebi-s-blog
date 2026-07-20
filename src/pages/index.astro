@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostList from "../components/PostList.astro";
+import ProfilePanel from "../components/ProfilePanel.astro";
+import TagPanel from "../components/TagPanel.astro";
+import { getPublishedPosts } from "../lib/content/posts";
+
+const posts = getPublishedPosts(await getCollection("posts"));
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+}
+const tags = [...tagCounts.entries()]
+  .map(([name, count]) => ({ name, count }))
+  .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name));
+---
+
+<BaseLayout>
+  <div class="home-grid">
+    <ProfilePanel />
+    <section class="content-panel glass-panel">
+      <header class="section-heading">
+        <p>Linux / Embedded / AI</p>
+        <h2>最近更新</h2>
+      </header>
+      <PostList posts={posts} />
+    </section>
+    <TagPanel
+      tags={tags}
+      recent={posts.slice(0, 5).map((post) => ({ title: post.data.title, slug: post.data.slug }))}
+    />
+  </div>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const visibleHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+<nav class="article-toc glass-panel" aria-label="文章目录">
+  <h2>目录</h2>
+  {
+    visibleHeadings.length ? (
+      <ol>
+        {visibleHeadings.map((heading) => (
+          <li class:list={{ nested: heading.depth === 3 }}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p>这篇笔记没有分节。</p>
+    )
+  }
+</nav>

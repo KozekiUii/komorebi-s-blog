@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../../site.config";
+import "../styles/pages.css";
+---
+
+<BaseLayout title="关于本站" description="博客的写作范围与发布方式。">
+  <article class="prose-panel glass-panel">
+    <header class="page-heading">
+      <h1>关于本站</h1>
+      <p>{siteConfig.description}</p>
+    </header>
+    <h2>记录范围</h2>
+    <p>这里主要整理 Linux、嵌入式开发和 AI 方向的学习过程、实验结果与排错记录。</p>
+    <h2>写作方式</h2>
+    <p>文章在本地使用 Obsidian 编写，通过 Git 管理版本。推送后由 Astro 和 EdgeOne 自动构建静态页面。</p>
+    <h2>内容说明</h2>
+    <p>示例文章用于验证博客功能，后续会逐步替换为真实技术笔记。临时背景图片在正式公开前需要确认使用授权。</p>
+  </article>
+</BaseLayout>

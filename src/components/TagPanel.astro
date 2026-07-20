@@ -1,0 +1,23 @@
+---
+interface Props {
+  tags: Array<{ name: string; count: number }>;
+  recent: Array<{ title: string; slug: string }>;
+}
+
+const { tags, recent } = Astro.props;
+---
+
+<aside class="tag-panel glass-panel" aria-label="内容索引">
+  <section>
+    <h2>标签</h2>
+    <div class="tag-cloud">
+      {tags.map((tag) => <a href={`/tags/${tag.name}/`}>{tag.name} <span>{tag.count}</span></a>)}
+    </div>
+  </section>
+  <section>
+    <h2>最近更新</h2>
+    <ul class="recent-list">
+      {recent.map((post) => <li><a href={`/posts/${post.slug}/`}>{post.title}</a></li>)}
+    </ul>
+  </section>
+</aside>

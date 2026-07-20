@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #0d1d24;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-background);
+  background-color: #0d1d24;
+  background-image: var(--page-background), var(--background-fallback);
+  background-position: var(--background-position-desktop);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: #092025;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.glass-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: rgb(var(--surface) / var(--panel-opacity));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), var(--shadow);
+  backdrop-filter: blur(var(--panel-blur)) saturate(125%);
+  -webkit-backdrop-filter: blur(var(--panel-blur)) saturate(125%);
+}
+
+.empty-state {
+  margin: 0;
+  padding: 42px 20px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel {
+    background: rgb(10 21 30 / 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-backdrop {
+    background-position: var(--background-position-mobile);
+  }
+}

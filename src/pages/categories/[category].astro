@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import ListingLayout from "../../layouts/ListingLayout.astro";
+import { getPublishedPosts } from "../../lib/content/posts";
+import { categories, categoryLabels } from "../../lib/content/types";
+
+export async function getStaticPaths() {
+  const posts = getPublishedPosts(await getCollection("posts"));
+  return categories.map((category) => ({
+    params: { category },
+    props: { category, posts: posts.filter((post) => post.data.category === category) },
+  }));
+}
+
+const { category, posts } = Astro.props;
+const label = categoryLabels[category as keyof typeof categoryLabels];
+---
+
+<ListingLayout
+  title={label}
+  description={`${label} 分类下的公开技术笔记。`}
+  posts={posts}
+  emptyMessage="这个分类暂时没有公开文章。"
+/>

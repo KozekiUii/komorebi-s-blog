@@ -1,0 +1,28 @@
+---
+import { siteConfig } from "../../site.config";
+
+const links = [
+  { href: "/", label: "笔记" },
+  { href: "/categories/linux/", label: "Linux" },
+  { href: "/categories/embedded/", label: "嵌入式" },
+  { href: "/categories/ai/", label: "AI" },
+  { href: "/archive/", label: "归档" },
+];
+---
+
+<header class="site-header glass-panel">
+  <nav aria-label="主导航">
+    <a class="site-brand" href="/">{siteConfig.title}</a>
+    <div class="desktop-nav">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+    <a class="search-link" href="/search/">搜索</a>
+    <details class="mobile-nav">
+      <summary>菜单</summary>
+      <div>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a href="/search/">搜索</a>
+      </div>
+    </details>
+  </nav>
+</header>

@@ -1,0 +1,57 @@
+---
+import "katex/dist/katex.min.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/shell.css";
+import "../styles/home.css";
+import "../styles/responsive.css";
+import { siteConfig } from "../../site.config";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = siteConfig.description } = Astro.props;
+const documentTitle = title ? `${title} | ${siteConfig.title}` : siteConfig.title;
+const canonical = siteConfig.siteUrl
+  ? new URL(Astro.url.pathname, siteConfig.siteUrl).toString()
+  : undefined;
+const background = siteConfig.background.image
+  ? `linear-gradient(rgb(${siteConfig.background.overlayColor} / ${siteConfig.background.overlayOpacity}), rgb(${siteConfig.background.overlayColor} / ${siteConfig.background.overlayOpacity})), url("${siteConfig.background.image}")`
+  : siteConfig.background.fallback;
+const rootStyle = [
+  `--page-background: ${background}`,
+  `--background-fallback: ${siteConfig.background.fallback}`,
+  `--background-position-desktop: ${siteConfig.background.position.desktop}`,
+  `--background-position-mobile: ${siteConfig.background.position.mobile}`,
+  `--panel-opacity: ${siteConfig.background.panelOpacity}`,
+  `--panel-blur: ${siteConfig.background.blurPx}px`,
+].join(";");
+---
+
+<!doctype html>
+<html lang="zh-CN" style={rootStyle}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/backgrounds/blog-background.png" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {siteConfig.background.image && (
+      <link rel="preload" as="image" href={siteConfig.background.image} />
+    )}
+    <title>{documentTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <SiteHeader />
+    <main id="content" class="site-main">
+      <slot />
+    </main>
+  </body>
+</html>
