@@ -24,7 +24,7 @@ git push -u origin codex/personal-tech-blog
 安装命令：npm ci
 构建命令：npm run build
 输出目录：dist
-Node.js：22.11.0
+Node.js：22.17.1
 ```
 
 5. 开始部署，等待构建完成。

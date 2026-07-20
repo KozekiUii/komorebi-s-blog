@@ -4,7 +4,7 @@
 
 ## 本地开始
 
-建议使用 Node.js 22。
+建议使用 Node.js 22.17.1，最低不能低于 22.12.0。
 
 ```powershell
 npm ci
