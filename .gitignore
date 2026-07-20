@@ -21,6 +21,11 @@
 !/posts/**
 !/public/
 !/public/**
+!/reports/
+/reports/*
+!/reports/import-manifest.json
+!/reports/import-report.json
+!/reports/import-report.md
 !/scripts/
 !/scripts/**
 !/src/
@@ -37,3 +42,4 @@ playwright-report/
 test-results/
 .playwright-cli/
 output/
+.import-notes-tmp/
