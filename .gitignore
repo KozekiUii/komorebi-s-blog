@@ -5,6 +5,7 @@
 !/README.md
 !/astro.config.mjs
 !/edgeone.json
+!/import-notes.config.ts
 !/package-lock.json
 !/package.json
 !/playwright.config.ts
