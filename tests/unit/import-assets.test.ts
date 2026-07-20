@@ -73,4 +73,23 @@ describe("imported note images", () => {
       "unsafe-image-path",
     ]);
   });
+
+  it("handles a multiline Markdown image title and unique basename fallback", () => {
+    const { root, linux, note } = fixture();
+    const result = rewriteImages(
+      '![结构图](<local image.png> "第一行\n第二行")',
+      {
+        vaultRoot: root,
+        approvedRoots: [linux],
+        sourcePath: note,
+        sourceRelativePath: "Linux/内存.md",
+        articleSlug: "linux-nei-cun-a1b2c3d4",
+        assetIndex: buildAssetIndex([linux]),
+      },
+    );
+
+    expect(result.assets).toHaveLength(1);
+    expect(result.markdown).toContain("![结构图](/attachments/imported/");
+    expect(result.markdown).not.toContain("第一行");
+  });
 });

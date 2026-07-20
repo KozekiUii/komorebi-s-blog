@@ -58,8 +58,9 @@ export function rewriteImages(
     remoteUrls: new Set(),
   };
   const standard = markdown.replace(
-    /!\[([^\]]*)\]\(([^)\n]+)\)/gu,
-    (_match, alt: string, target: string) => rewriteReference(target, alt, false, context, state),
+    /!\[([^\]]*)\]\(([\s\S]*?)\)/gu,
+    (_match, alt: string, inner: string) =>
+      rewriteReference(parseMarkdownImageTarget(inner), alt, false, context, state),
   );
   const rewritten = standard.replace(
     /!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/gu,
@@ -119,12 +120,16 @@ function resolveLocalImage(
     if (isApproved(resolved, context.approvedRoots)) return { kind: "resolved", path: resolved };
     return { kind: "error", code: "unsafe-image-path", message: "Image is outside approved roots." };
   }
-  if (obsidian) {
-    const matches = context.assetIndex.get(path.basename(target)) ?? [];
-    if (matches.length === 1) return { kind: "resolved", path: realpathSync(matches[0]) };
-    if (matches.length > 1) {
-      return { kind: "error", code: "ambiguous-image", message: "Multiple images match this name." };
-    }
+  const matches = context.assetIndex.get(path.basename(target)) ?? [];
+  if (matches.length === 1) return { kind: "resolved", path: realpathSync(matches[0]) };
+  if (matches.length > 1) {
+    return {
+      kind: "error",
+      code: "ambiguous-image",
+      message: obsidian
+        ? "Multiple images match this Obsidian reference."
+        : "Multiple images match this Markdown reference.",
+    };
   }
   return { kind: "error", code: "missing-image", message: "Referenced image was not found." };
 }
@@ -159,6 +164,14 @@ function decodeTarget(value: string): string {
   } catch {
     return trimmed;
   }
+}
+
+function parseMarkdownImageTarget(inner: string): string {
+  const trimmed = inner.trim();
+  const bracketed = trimmed.match(/^<([^>]+)>(?:\s+["'][\s\S]*["'])?$/u);
+  if (bracketed) return bracketed[1];
+  const titled = trimmed.match(/^(\S+)\s+(["'])[\s\S]*\2$/u);
+  return titled?.[1] ?? trimmed;
 }
 
 function hasUnsafeSegment(target: string): boolean {
