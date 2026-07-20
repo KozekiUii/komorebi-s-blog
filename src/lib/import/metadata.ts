@@ -51,7 +51,8 @@ export function createInitialSlug(
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
-    .slice(0, 72) || "note";
+    .slice(0, 72)
+    .replace(/-$/g, "") || "note";
   const normalizedPath = relativePath.replaceAll("\\", "/").normalize("NFC").toLowerCase();
   const hash = createHash("sha256").update(normalizedPath).digest("hex").slice(0, 8);
   return `${category}-${readable}-${hash}`;

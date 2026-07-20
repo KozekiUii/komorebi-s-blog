@@ -14,6 +14,16 @@ describe("import slug allocation", () => {
     expect(moved).not.toBe(first);
   });
 
+  it("never leaves a separator at the transliterated title boundary", () => {
+    const slug = createInitialSlug(
+      "embedded",
+      "阶段3：多路并发 + NPU 三核绑核 + 真零拷贝（改动1）",
+      "rk3588vedio推流/阶段3-多路并发与真零拷贝.md",
+    );
+
+    expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  });
+
   it("serializes entries in source-path order", () => {
     const serialized = serializeManifest({
       version: 1,

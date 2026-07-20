@@ -189,7 +189,11 @@ function validateStage(stage: string): void {
     if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
     const file = path.join(entry.parentPath, entry.name);
     const parsed = matter(readFileSync(file, "utf8"));
-    articleFrontmatterSchema.parse(parsed.data);
+    const result = articleFrontmatterSchema.safeParse(parsed.data);
+    if (!result.success) {
+      const relative = path.relative(stage, file);
+      throw new Error(`Invalid generated frontmatter in ${relative}: ${result.error.message}`);
+    }
   }
 }
 
