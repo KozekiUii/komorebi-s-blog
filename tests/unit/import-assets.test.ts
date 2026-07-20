@@ -19,6 +19,7 @@ function fixture() {
   const note = path.join(linux, "内存.md");
   writeFileSync(note, "note");
   writeFileSync(path.join(assets, "local image.png"), "image-bytes");
+  writeFileSync(path.join(assets, "legacy diagram.emf"), "large-office-image");
   return { root, linux, note };
 }
 
@@ -91,5 +92,21 @@ describe("imported note images", () => {
     expect(result.assets).toHaveLength(1);
     expect(result.markdown).toContain("![结构图](/attachments/imported/");
     expect(result.markdown).not.toContain("第一行");
+  });
+
+  it("does not publish image formats that browsers cannot render", () => {
+    const { root, linux, note } = fixture();
+    const result = rewriteImages("![[legacy diagram.emf]]", {
+      vaultRoot: root,
+      approvedRoots: [linux],
+      sourcePath: note,
+      sourceRelativePath: "Linux/内存.md",
+      articleSlug: "linux-nei-cun-a1b2c3d4",
+      assetIndex: buildAssetIndex([linux]),
+    });
+
+    expect(result.assets).toHaveLength(0);
+    expect(result.markdown).toContain("[原笔记图片缺失：legacy diagram.emf]");
+    expect(result.diagnostics[0]?.code).toBe("unsupported-image-format");
   });
 });

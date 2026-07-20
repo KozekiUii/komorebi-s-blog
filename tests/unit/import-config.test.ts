@@ -20,6 +20,7 @@ describe("technical note import boundary", () => {
   });
 
   it("rejects excluded, empty, and unsupported notes", () => {
+    expect(isPublishableNote("rk3588vedio推流/PLAN.md", 100, config)).toBe(false);
     expect(isPublishableNote("rk3588vedio推流/阶段4-优化Web与简历包装.md", 100, config)).toBe(false);
     expect(isPublishableNote("嵌入式/常用知识/未命名.md", 100, config)).toBe(false);
     expect(isPublishableNote("Linux/空白.md", 10, config)).toBe(false);

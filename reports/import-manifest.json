@@ -1,0 +1,845 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sourcePath": "嵌入式/32.md",
+      "slug": "embedded-32-a7b900fa",
+      "published": "2026-04-30T05:06:55.588Z",
+      "title": "32"
+    },
+    {
+      "sourcePath": "嵌入式/32/GPIO.md",
+      "slug": "embedded-gpio-d2b31674",
+      "published": "2026-07-20T02:12:10.152Z",
+      "title": "GPIO"
+    },
+    {
+      "sourcePath": "嵌入式/32/I2C 总线.md",
+      "slug": "embedded-i2c-zong-xian-7571ca18",
+      "published": "2026-04-30T13:47:02.515Z",
+      "title": "I2C 总线"
+    },
+    {
+      "sourcePath": "嵌入式/32/spi.md",
+      "slug": "embedded-spi-cef7fcb7",
+      "published": "2026-04-30T05:06:55.621Z",
+      "title": "spi"
+    },
+    {
+      "sourcePath": "嵌入式/32/UART.md",
+      "slug": "embedded-uart-84c0c1b5",
+      "published": "2026-04-30T13:47:02.540Z",
+      "title": "UART"
+    },
+    {
+      "sourcePath": "嵌入式/51.md",
+      "slug": "embedded-51-6a8083ba",
+      "published": "2026-04-30T13:47:02.030Z",
+      "title": "51"
+    },
+    {
+      "sourcePath": "嵌入式/常用知识/ringbuff_通用FIFO环形缓冲区实现库.md",
+      "slug": "embedded-ringbuff-tong-yong-fifo-huan-xing-huan-chong-qu-shi-xian-ku-77811a54",
+      "published": "2026-05-04T04:45:07.235Z",
+      "title": "ringbuff_通用FIFO环形缓冲区实现库"
+    },
+    {
+      "sourcePath": "嵌入式/常用知识/RingBuffer.md",
+      "slug": "embedded-ringbuffer-f8c23e6a",
+      "published": "2026-05-17T05:19:33.395Z",
+      "title": "RingBuffer"
+    },
+    {
+      "sourcePath": "嵌入式/基础.md",
+      "slug": "embedded-ji-chu-815bf5a5",
+      "published": "2026-05-23T04:03:01.487Z",
+      "title": "基础"
+    },
+    {
+      "sourcePath": "嵌入式/计划.md",
+      "slug": "embedded-ji-hua-a08788e5",
+      "published": "2026-04-30T05:06:55.618Z",
+      "title": "计划"
+    },
+    {
+      "sourcePath": "嵌入式/牛客嵌入式面经20篇整理.md",
+      "slug": "embedded-niu-ke-qian-ru-shi-mian-jing-20-pian-zheng-li-12f563d7",
+      "published": "2026-05-04T04:45:07.142Z",
+      "title": "牛客嵌入式面经 20 篇整理"
+    },
+    {
+      "sourcePath": "嵌入式/嵌入式堆栈面试重点.md",
+      "slug": "embedded-qian-ru-shi-dui-zhan-mian-shi-zhong-dian-4e5fb6fc",
+      "published": "2026-05-23T04:02:42.344Z",
+      "title": "嵌入式堆栈面试重点"
+    },
+    {
+      "sourcePath": "嵌入式/嵌入式面试高频问题.md",
+      "slug": "embedded-qian-ru-shi-mian-shi-gao-pin-wen-ti-fabc6db8",
+      "published": "2026-07-19T11:55:35.307Z",
+      "title": "嵌入式面试高频问题"
+    },
+    {
+      "sourcePath": "嵌入式/嵌入式线程池面试重点.md",
+      "slug": "embedded-qian-ru-shi-xian-cheng-chi-mian-shi-zhong-dian-3b59f817",
+      "published": "2026-06-05T02:23:18.887Z",
+      "title": "嵌入式线程池面试重点"
+    },
+    {
+      "sourcePath": "嵌入式/嵌入式线程与进程通信面试重点.md",
+      "slug": "embedded-qian-ru-shi-xian-cheng-yu-jin-cheng-tong-xin-mian-shi-zhong-dian-6f63e793",
+      "published": "2026-06-05T02:23:31.112Z",
+      "title": "嵌入式线程与进程通信面试重点"
+    },
+    {
+      "sourcePath": "嵌入式/嵌入式中断面试重点.md",
+      "slug": "embedded-qian-ru-shi-zhong-duan-mian-shi-zhong-dian-cf109d50",
+      "published": "2026-05-23T04:02:37.602Z",
+      "title": "嵌入式中断面试重点"
+    },
+    {
+      "sourcePath": "嵌入式/尚硅谷嵌入式技术之Linux应用层开发1.0.0.md",
+      "slug": "embedded-shang-gui-gu-qian-ru-shi-ji-shu-zhi-linux-ying-yong-ceng-kai-fa-1-0-0-bf0f98af",
+      "published": "2026-05-08T03:50:25.651Z",
+      "title": "尚硅谷嵌入式技术之Linux应用层开发1.0.0"
+    },
+    {
+      "sourcePath": "嵌入式/Linux.md",
+      "slug": "embedded-linux-828edf3d",
+      "published": "2026-05-04T04:45:07.190Z",
+      "title": "Linux"
+    },
+    {
+      "sourcePath": "嵌入式/Linux/如何理解虚拟地址空间？.md",
+      "slug": "embedded-ru-he-li-jie-xu-ni-di-zhi-kong-jian-9eb180d1",
+      "published": "2026-05-04T04:45:07.158Z",
+      "title": "如何理解虚拟地址空间？"
+    },
+    {
+      "sourcePath": "嵌入式/Linux/linux进程的内存布局.md",
+      "slug": "embedded-linux-jin-cheng-de-nei-cun-bu-ju-5280a14e",
+      "published": "2026-05-04T04:45:07.175Z",
+      "title": "linux进程的内存布局"
+    },
+    {
+      "sourcePath": "嵌入式/RTOS从零入门.md",
+      "slug": "embedded-rtos-cong-ling-ru-men-freertos-shi-jiao-daa2a8da",
+      "published": "2026-05-23T06:08:48.386Z",
+      "title": "RTOS 从零入门（FreeRTOS 视角）"
+    },
+    {
+      "sourcePath": "深度学习/卷积.md",
+      "slug": "ai-juan-ji-21cf19e2",
+      "published": "2026-04-30T13:47:02.614Z",
+      "title": "卷积"
+    },
+    {
+      "sourcePath": "深度学习/李沐动手学深度学习.md",
+      "slug": "ai-li-mu-dong-shou-xue-shen-du-xue-xi-a03fc14e",
+      "published": "2026-04-30T13:47:02.625Z",
+      "title": "李沐动手学深度学习"
+    },
+    {
+      "sourcePath": "深度学习/深度学习常用指标.md",
+      "slug": "ai-shen-du-xue-xi-chang-yong-zhi-biao-e489a575",
+      "published": "2026-04-30T13:47:02.646Z",
+      "title": "深度学习常用指标"
+    },
+    {
+      "sourcePath": "深度学习/PyTorch.md",
+      "slug": "ai-pytorch-75b9e2f3",
+      "published": "2026-04-30T05:06:55.630Z",
+      "title": "PyTorch"
+    },
+    {
+      "sourcePath": "C++/C++核心编程.md",
+      "slug": "embedded-c-he-xin-bian-cheng-03a595a4",
+      "published": "2026-05-01T02:22:53.916Z",
+      "title": "C++核心编程"
+    },
+    {
+      "sourcePath": "C++/C++基础入门.md",
+      "slug": "embedded-c-ji-chu-ru-men-704c2387",
+      "published": "2026-05-01T00:40:56.991Z",
+      "title": "C++基础入门"
+    },
+    {
+      "sourcePath": "C++/C++开发环境搭建.md",
+      "slug": "embedded-c-kai-fa-huan-jing-da-jian-850565bb",
+      "published": "2026-04-30T13:47:00.361Z",
+      "title": "C++开发环境搭建"
+    },
+    {
+      "sourcePath": "C++/C++提高编程.md",
+      "slug": "embedded-c-ti-gao-bian-cheng-fd2dfcf5",
+      "published": "2026-05-02T08:13:11.166Z",
+      "title": "C++提高编程"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析.md",
+      "slug": "embedded-yuan-ma-jie-xi-30f3200a",
+      "published": "2026-05-08T03:55:58.432Z",
+      "title": "源码解析"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRT 剖析文档.md",
+      "slug": "embedded-cyberrt-pou-xi-wen-dang-1a8dedc7",
+      "published": "2026-05-08T03:55:34.974Z",
+      "title": "CyberRT 剖析文档"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码分析-对象池.md",
+      "slug": "embedded-cyberrt-yuan-ma-fen-xi-dui-xiang-chi-accde08f",
+      "published": "2026-06-17T07:20:59.802Z",
+      "title": "CyberRt源码分析-对象池"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码分析-无锁哈希表.md",
+      "slug": "embedded-cyberrt-yuan-ma-fen-xi-wu-suo-ha-xi-biao-f8ea5af9",
+      "published": "2026-05-08T03:29:31.024Z",
+      "title": "CyberRt源码分析-无锁哈希表"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码分析-线程池.md",
+      "slug": "embedded-cyberrt-yuan-ma-fen-xi-xian-cheng-chi-f15c34ad",
+      "published": "2026-05-23T03:16:31.600Z",
+      "title": "CyberRt源码分析-线程池"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码分析-原子读写锁.md",
+      "slug": "embedded-cyberrt-yuan-ma-fen-xi-yuan-zi-du-xie-suo-12541785",
+      "published": "2026-05-08T01:38:16.728Z",
+      "title": "CyberRt源码分析-原子读写锁"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码剖析-单例宏.md",
+      "slug": "embedded-cyberrt-yuan-ma-pou-xi-dan-li-hong-8b8db932",
+      "published": "2026-04-30T05:15:22.693Z",
+      "title": "CyberRt源码剖析-单例宏"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码剖析-无界无锁队列.md",
+      "slug": "embedded-cyberrt-yuan-ma-pou-xi-wu-jie-wu-suo-dui-lie-0126ebac",
+      "published": "2026-05-08T00:46:22.882Z",
+      "title": "CyberRt源码剖析-无界无锁队列"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码剖析-线程等待策略.md",
+      "slug": "embedded-cyberrt-yuan-ma-pou-xi-xian-cheng-deng-dai-ce-l-e-0fcebcb4",
+      "published": "2026-04-30T05:14:23.651Z",
+      "title": "CyberRt源码剖析-线程等待策略"
+    },
+    {
+      "sourcePath": "CyberRT/源码解析/CyberRt源码剖析-有界无锁队列.md",
+      "slug": "embedded-cyberrt-yuan-ma-pou-xi-you-jie-wu-suo-dui-lie-81f60e6d",
+      "published": "2026-05-08T02:54:58.352Z",
+      "title": "CyberRt源码剖析-有界无锁队列"
+    },
+    {
+      "sourcePath": "Linux/Linux_内存映射_mmap_深度解析：原理、API_与实战（含_malloc_模拟）.md",
+      "slug": "linux-dai-tiao-shi-xin-xi-bian-yi-c7badbfb",
+      "published": "2026-06-26T13:07:29.652Z",
+      "title": "带调试信息编译"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/编译Linux内核一定要知道的几个小Tips.md",
+      "slug": "linux-bian-yi-linux-nei-he-yi-ding-yao-zhi-dao-de-ji-ge-xiao-tips-a8e9b20e",
+      "published": "2026-04-30T05:13:23.604Z",
+      "title": "编译Linux内核一定要知道的几个小Tips"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/成为高级驱动工程师必备的硬核知识ION内存.md",
+      "slug": "linux-cheng-wei-gao-ji-qu-dong-gong-cheng-shi-bi-bei-de-ying-he-zhi-shi-ion-ne-bf6883df",
+      "published": "2026-04-30T05:13:23.601Z",
+      "title": "成为高级驱动工程师必备的硬核知识ION内存"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/底层开发必知的三个内存结构概念.md",
+      "slug": "linux-di-ceng-kai-fa-bi-zhi-de-san-ge-nei-cun-jie-gou-gai-nian-0d539892",
+      "published": "2026-04-30T05:13:23.581Z",
+      "title": "底层开发必知的三个内存结构概念"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/很底层的性能优化让CPU更快地执行你的代码.md",
+      "slug": "linux-hen-di-ceng-de-xing-neng-you-hua-rang-cpu-geng-kuai-di-zhi-xing-ni-de-da-5c2b21e7",
+      "published": "2026-04-30T05:13:23.585Z",
+      "title": "很底层的性能优化让CPU更快地执行你的代码"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/很有用的速度优化让系统启动速度更快.md",
+      "slug": "linux-hen-you-yong-de-su-du-you-hua-rang-xi-tong-qi-dong-su-du-geng-kuai-3f6ea926",
+      "published": "2026-04-30T05:13:23.588Z",
+      "title": "很有用的速度优化让系统启动速度更快"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/入职后我才明白什么叫Cache.md",
+      "slug": "linux-ru-zhi-hou-wo-cai-ming-bai-shen-me-jiao-cache-0b2cd8ce",
+      "published": "2026-04-30T05:06:55.420Z",
+      "title": "入职后我才明白什么叫Cache"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/一个Linux驱动工程师必知的内核编译机制.md",
+      "slug": "linux-yi-ge-linux-qu-dong-gong-cheng-shi-bi-zhi-de-nei-he-bian-yi-ji-zhi-9734cfc1",
+      "published": "2026-04-30T05:06:55.417Z",
+      "title": "一个Linux驱动工程师必知的内核编译机制"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/一个Linux驱动工程师必知的内核模块知识.md",
+      "slug": "linux-yi-ge-linux-qu-dong-gong-cheng-shi-bi-zhi-de-nei-he-mo-kuai-zhi-shi-2b3cbd8f",
+      "published": "2026-04-30T05:13:23.577Z",
+      "title": "一个Linux驱动工程师必知的内核模块知识"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/一个Linux驱动工程师必知的内核配置知识.md",
+      "slug": "linux-yi-ge-linux-qu-dong-gong-cheng-shi-bi-zhi-de-nei-he-pei-zhi-zhi-shi-0f2a0d03",
+      "published": "2026-04-30T05:06:55.418Z",
+      "title": "一个Linux驱动工程师必知的内核配置知识"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内存泄露分析指南.md",
+      "slug": "linux-linux-nei-cun-xie-lou-fen-xi-zhi-nan-8d2cf9e1",
+      "published": "2026-05-02T08:07:22.970Z",
+      "title": "Linux内存泄露分析指南"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核调试篇获取内核函数地址的四种方法.md",
+      "slug": "linux-linux-nei-he-tiao-shi-pian-huo-qu-nei-he-han-shu-di-zhi-de-si-zhong-fang-bb1f7e81",
+      "published": "2026-04-30T05:13:23.548Z",
+      "title": "Linux内核调试篇获取内核函数地址的四种方法"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核基础篇常用调试技巧汇总.md",
+      "slug": "linux-linux-nei-he-ji-chu-pian-chang-yong-tiao-shi-ji-qiao-hui-zong-23f338d4",
+      "published": "2026-04-30T05:13:23.538Z",
+      "title": "Linux内核基础篇常用调试技巧汇总"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核基础篇动态输出调试.md",
+      "slug": "linux-linux-nei-he-ji-chu-pian-dong-tai-shu-chu-tiao-shi-fbda6a66",
+      "published": "2026-04-30T05:13:23.535Z",
+      "title": "Linux内核基础篇动态输出调试"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核基础篇神奇的系统请求键SysRq.md",
+      "slug": "linux-linux-nei-he-ji-chu-pian-shen-qi-de-xi-tong-qing-qiu-jian-sysrq-71cd242f",
+      "published": "2026-04-30T05:13:23.541Z",
+      "title": "Linux内核基础篇神奇的系统请求键SysRq"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核基础篇container_of原理和实际应用.md",
+      "slug": "linux-linux-nei-he-ji-chu-pian-container-of-yuan-li-he-shi-ji-ying-yong-252b372e",
+      "published": "2026-04-30T05:13:23.523Z",
+      "title": "Linux内核基础篇container_of原理和实际应用"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核基础篇initcall.md",
+      "slug": "linux-linux-nei-he-ji-chu-pian-initcall-7048b122",
+      "published": "2026-04-30T05:13:23.529Z",
+      "title": "Linux内核基础篇initcall"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核基础篇printk调试.md",
+      "slug": "linux-linux-nei-he-ji-chu-pian-printk-tiao-shi-89509de7",
+      "published": "2026-04-30T05:13:23.532Z",
+      "title": "Linux内核基础篇printk调试"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核死锁检测工具Lockdep.md",
+      "slug": "linux-linux-nei-he-si-suo-jian-ce-gong-ju-lockdep-630a81ca",
+      "published": "2026-05-23T03:05:32.696Z",
+      "title": "Linux内核死锁检测工具Lockdep"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核中常用的数据结构和算法.md",
+      "slug": "linux-linux-nei-he-zhong-chang-yong-de-shu-ju-jie-gou-he-suan-fa-ae060e6c",
+      "published": "2026-04-30T05:16:16.870Z",
+      "title": "Linux内核中常用的数据结构和算法"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux内核中常用的C语言技巧.md",
+      "slug": "linux-linux-nei-he-zhong-chang-yong-de-c-yu-yan-ji-qiao-4f8b0726",
+      "published": "2026-04-30T05:14:23.653Z",
+      "title": "Linux内核中常用的C语言技巧"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux驱动工程师必知的三种获取结构体地址的方法.md",
+      "slug": "linux-linux-qu-dong-gong-cheng-shi-bi-zhi-de-san-zhong-huo-qu-jie-gou-ti-di-zh-918617e6",
+      "published": "2026-04-30T05:13:23.571Z",
+      "title": "Linux驱动工程师必知的三种获取结构体地址的方法"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux系统调试篇核心转储coredump.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-he-xin-zhuan-chu-coredump-e89f3609",
+      "published": "2026-04-30T05:13:23.568Z",
+      "title": "Linux系统调试篇核心转储coredump"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux系统调试篇GDB调试入门.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-gdb-tiao-shi-ru-men-4f8eb23b",
+      "published": "2026-04-30T05:15:22.703Z",
+      "title": "Linux系统调试篇GDB调试入门"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux系统调试篇GDBSERVER远程调试程序.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-gdbserver-yuan-cheng-tiao-shi-cheng-xu-dc57f513",
+      "published": "2026-04-30T05:13:23.550Z",
+      "title": "Linux系统调试篇GDBSERVER远程调试程序"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux系统调试篇Linux错误码介绍.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-linux-cuo-wu-ma-jie-shao-7197865b",
+      "published": "2026-04-30T05:13:23.557Z",
+      "title": "Linux系统调试篇Linux错误码介绍"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux系统调试篇Perf性能分析指南.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-perf-xing-neng-fen-xi-zhi-nan-6f67849f",
+      "published": "2026-04-30T05:13:23.560Z",
+      "title": "Linux系统调试篇Perf性能分析指南"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux系统调试篇stty修改串口波特率.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-stty-xiu-gai-chuan-kou-bo-te-l-ef18e2a0",
+      "published": "2026-04-30T05:13:23.563Z",
+      "title": "Linux系统调试篇stty修改串口波特率"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/Linux系统调试篇valgrind内存泄露检测.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-valgrind-nei-cun-xie-lou-jian-ce-978375ae",
+      "published": "2026-04-30T05:13:23.566Z",
+      "title": "Linux系统调试篇valgrind内存泄露检测"
+    },
+    {
+      "sourcePath": "Linux/Linux内核/ramfs和ramdisk文件系统的制作和启动.md",
+      "slug": "linux-ramfs-he-ramdisk-wen-jian-xi-tong-de-zhi-zuo-he-qi-dong-7d92c250",
+      "published": "2026-04-30T05:13:23.574Z",
+      "title": "ramfs和ramdisk文件系统的制作和启动"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/不敲一行代码实现Linux下的LED驱动.md",
+      "slug": "linux-bu-qiao-yi-hang-dai-ma-shi-xian-linux-xia-de-led-qu-dong-df4db46a",
+      "published": "2026-06-26T13:08:49.453Z",
+      "title": "不敲一行代码实现Linux下的LED驱动"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/当我用几道题考了一遍做Linux驱动的同事.md",
+      "slug": "linux-dang-wo-yong-ji-dao-ti-kao-le-yi-bian-zuo-linux-qu-dong-de-tong-shi-2edb54e1",
+      "published": "2026-06-26T13:14:54.570Z",
+      "title": "当我用几道题考了一遍做Linux驱动的同事"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/揭秘驱动工程师在原厂的硅前验证工作.md",
+      "slug": "linux-jie-mi-qu-dong-gong-cheng-shi-zai-yuan-chang-de-gui-qian-yan-zheng-gong-440229bd",
+      "published": "2026-06-26T13:17:13.706Z",
+      "title": "揭秘驱动工程师在原厂的硅前验证工作"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/嵌入式BSP工程师到底是干嘛的.md",
+      "slug": "linux-qian-ru-shi-bsp-gong-cheng-shi-dao-di-shi-gan-ma-de-096727e9",
+      "published": "2026-06-26T13:38:18.900Z",
+      "title": "嵌入式BSP工程师到底是干嘛的"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/入职Linux驱动工程师后我才知道的真相.md",
+      "slug": "linux-ru-zhi-linux-qu-dong-gong-cheng-shi-hou-wo-cai-zhi-dao-de-zhen-xiang-889f4a14",
+      "published": "2026-06-26T13:38:43.502Z",
+      "title": "入职Linux驱动工程师后我才知道的真相"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/我能在不同空间下操作寄存器快学起来.md",
+      "slug": "linux-wo-neng-zai-bu-tong-kong-jian-xia-cao-zuo-ji-cun-qi-kuai-xue-qi-lai-9ed5c221",
+      "published": "2026-06-26T13:38:44.566Z",
+      "title": "我能在不同空间下操作寄存器快学起来"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/一个Linux驱动工程师必知的内核编译机制.md",
+      "slug": "linux-yi-ge-linux-qu-dong-gong-cheng-shi-bi-zhi-de-nei-he-bian-yi-ji-zhi-5cd0d3f5",
+      "published": "2026-06-26T13:46:08.633Z",
+      "title": "一个Linux驱动工程师必知的内核编译机制"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/一个Linux驱动工程师必知的内核模块知识.md",
+      "slug": "linux-yi-ge-linux-qu-dong-gong-cheng-shi-bi-zhi-de-nei-he-mo-kuai-zhi-shi-b438ee1d",
+      "published": "2026-06-26T13:48:23.082Z",
+      "title": "一个Linux驱动工程师必知的内核模块知识"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/一个Linux驱动工程师必知的内核配置知识.md",
+      "slug": "linux-yi-ge-linux-qu-dong-gong-cheng-shi-bi-zhi-de-nei-he-pei-zhi-zhi-shi-f2e8d197",
+      "published": "2026-06-26T13:49:30.266Z",
+      "title": "一个Linux驱动工程师必知的内核配置知识"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/一文搞懂内核模块依赖.md",
+      "slug": "linux-yi-wen-gao-dong-nei-he-mo-kuai-yi-lai-9664322f",
+      "published": "2026-06-26T13:49:36.139Z",
+      "title": "一文搞懂内核模块依赖"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动在驱动中创建sysfs接口.md",
+      "slug": "linux-linux-qu-dong-zai-qu-dong-zhong-chuang-jian-sysfs-jie-kou-e014fe74",
+      "published": "2026-06-26T13:49:37.217Z",
+      "title": "Linux驱动在驱动中创建sysfs接口"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动中常用的一些接口函数.md",
+      "slug": "linux-linux-qu-dong-zhong-chang-yong-de-yi-xie-jie-kou-han-shu-5fb51066",
+      "published": "2026-06-26T13:49:37.894Z",
+      "title": "Linux驱动中常用的一些接口函数"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动中断下半部的三种方法.md",
+      "slug": "linux-linux-qu-dong-zhong-duan-xia-ban-bu-de-san-zhong-fang-fa-cf63bab8",
+      "published": "2026-05-01T01:26:00.340Z",
+      "title": "Linux驱动中断下半部的三种方法"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动中断与时间篇低分辨率定时器.md",
+      "slug": "linux-linux-qu-dong-zhong-duan-yu-shi-jian-pian-di-fen-bian-l-ding-shi-qi-5f60708d",
+      "published": "2026-05-01T02:19:38.725Z",
+      "title": "Linux驱动中断与时间篇低分辨率定时器"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动中断与时间篇高精度定时器hrtimer.md",
+      "slug": "linux-linux-qu-dong-zhong-duan-yu-shi-jian-pian-gao-jing-du-ding-shi-qi-hrtime-fc9a941d",
+      "published": "2026-05-01T02:20:09.730Z",
+      "title": "Linux驱动中断与时间篇高精度定时器hrtimer"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动debugfs接口创建.md",
+      "slug": "linux-linux-qu-dong-debugfs-jie-kou-chuang-jian-e901953b",
+      "published": "2026-04-30T05:13:23.640Z",
+      "title": "Linux驱动debugfs接口创建"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动IO篇异步通知.md",
+      "slug": "linux-linux-qu-dong-io-pian-yi-bu-tong-zhi-b320a3fe",
+      "published": "2026-04-30T05:13:23.662Z",
+      "title": "Linux驱动IO篇异步通知"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动IO篇异步IO.md",
+      "slug": "linux-linux-qu-dong-io-pian-yi-bu-io-2ac9b8d9",
+      "published": "2026-07-14T04:05:20.307Z",
+      "title": "Linux驱动IO篇异步IO"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动IO篇阻塞非阻塞IO.md",
+      "slug": "linux-linux-qu-dong-io-pian-zu-se-fei-zu-se-io-a3383681",
+      "published": "2026-04-30T05:13:23.664Z",
+      "title": "Linux驱动IO篇阻塞非阻塞IO"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动IO篇IO多路复用.md",
+      "slug": "linux-linux-qu-dong-io-pian-io-duo-lu-fu-yong-cbd70612",
+      "published": "2026-07-14T03:31:01.578Z",
+      "title": "Linux驱动IO篇IO多路复用"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动IO篇ioctl设备操作.md",
+      "slug": "linux-linux-qu-dong-io-pian-ioctl-she-bei-cao-zuo-991a3731",
+      "published": "2026-04-30T05:13:23.646Z",
+      "title": "Linux驱动IO篇ioctl设备操作"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux驱动procfs接口创建.md",
+      "slug": "linux-linux-qu-dong-procfs-jie-kou-chuang-jian-94eb4095",
+      "published": "2026-04-30T05:13:23.668Z",
+      "title": "Linux驱动procfs接口创建"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux系统调试篇核心转储coredump.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-he-xin-zhuan-chu-coredump-70f4f96d",
+      "published": "2026-07-17T02:12:32.059Z",
+      "title": "Linux系统调试篇核心转储coredump"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux系统调试篇GDB调试入门.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-gdb-tiao-shi-ru-men-92e7071d",
+      "published": "2026-07-17T02:10:31.012Z",
+      "title": "Linux系统调试篇GDB调试入门"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux系统调试篇GDBSERVER远程调试程序.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-gdbserver-yuan-cheng-tiao-shi-cheng-xu-af36674f",
+      "published": "2026-07-17T03:35:56.735Z",
+      "title": "Linux系统调试篇GDBSERVER远程调试程序"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux系统调试篇Linux错误码介绍.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-linux-cuo-wu-ma-jie-shao-f2041835",
+      "published": "2026-07-17T03:58:32.855Z",
+      "title": "Linux系统调试篇Linux错误码介绍"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux系统调试篇Perf性能分析指南.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-perf-xing-neng-fen-xi-zhi-nan-9a0b79aa",
+      "published": "2026-05-02T12:13:35.839Z",
+      "title": "Linux系统调试篇Perf性能分析指南"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linux系统调试篇valgrind内存泄露检测.md",
+      "slug": "linux-linux-xi-tong-tiao-shi-pian-valgrind-nei-cun-xie-lou-jian-ce-a5c5f8aa",
+      "published": "2026-07-18T07:15:07.089Z",
+      "title": "Linux系统调试篇valgrind内存泄露检测"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linuxclock子系统及驱动实例.md",
+      "slug": "linux-linuxclock-zi-xi-tong-ji-qu-dong-shi-li-e2ce0b35",
+      "published": "2026-07-19T11:55:22.116Z",
+      "title": "Linuxclock子系统及驱动实例"
+    },
+    {
+      "sourcePath": "Linux/Linux驱动/Linuxreset子系统及驱动实例.md",
+      "slug": "linux-linuxreset-zi-xi-tong-ji-qu-dong-shi-li-19ef9039",
+      "published": "2026-04-30T05:13:23.617Z",
+      "title": "Linuxreset子系统及驱动实例"
+    },
+    {
+      "sourcePath": "Linux/xv6.md",
+      "slug": "linux-xv6-c73b3969",
+      "published": "2026-04-30T07:07:32.725Z",
+      "title": "xv6"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/从C_C++Extension到Clangd_Linux开发实战.md",
+      "slug": "linux-cong-c-c-extension-dao-clangd-linux-kai-fa-shi-zhan-ee86301b",
+      "published": "2026-04-30T05:13:23.764Z",
+      "title": "从C_C++Extension到Clangd_Linux开发实战"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/OS实验xv66.S081开坑.md",
+      "slug": "linux-os-shi-yan-xv66-s081-kai-keng-e40e768b",
+      "published": "2026-06-26T13:50:07.432Z",
+      "title": "OS实验xv66.S081开坑"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab1_util.md",
+      "slug": "linux-xv66-s081lab1-util-69a3455f",
+      "published": "2026-06-26T13:51:21.483Z",
+      "title": "xv66.S081Lab1_util"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab2_shell.md",
+      "slug": "linux-xv66-s081lab2-shell-29bf21b5",
+      "published": "2026-04-30T05:13:23.717Z",
+      "title": "xv66.S081Lab2_shell"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab3_alloc.md",
+      "slug": "linux-xv66-s081lab3-alloc-1f715242",
+      "published": "2026-05-01T02:22:53.913Z",
+      "title": "xv66.S081Lab3_alloc"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab4_lazy.md",
+      "slug": "linux-xv66-s081lab4-lazy-3eb9f533",
+      "published": "2026-04-30T05:13:23.732Z",
+      "title": "xv66.S081Lab4_lazy"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab5_cow.md",
+      "slug": "linux-xv66-s081lab5-cow-c8a7b0e8",
+      "published": "2026-04-30T05:13:23.738Z",
+      "title": "xv66.S081Lab5_cow"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab6_Syscall.md",
+      "slug": "linux-xv66-s081lab6-syscall-28e23ba6",
+      "published": "2026-04-30T05:13:23.743Z",
+      "title": "xv66.S081Lab6_Syscall"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab7_Lock.md",
+      "slug": "linux-xv66-s081lab7-lock-ed8b97b6",
+      "published": "2026-04-30T05:13:23.749Z",
+      "title": "xv66.S081Lab7_Lock"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab8_fs.md",
+      "slug": "linux-xv66-s081lab8-fs-95d237f7",
+      "published": "2026-04-30T05:13:23.756Z",
+      "title": "xv66.S081Lab8_fs"
+    },
+    {
+      "sourcePath": "Linux/xv6/blog/xv66.S081Lab9_mmap.md",
+      "slug": "linux-xv66-s081lab9-mmap-b9c55e4f",
+      "published": "2026-04-30T05:13:23.761Z",
+      "title": "xv66.S081Lab9_mmap"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-1-20251031164911-219g164.md",
+      "slug": "linux-chapter-1-20251031164911-219g164-7018029b",
+      "published": "2026-04-30T13:47:00.537Z",
+      "title": "Chapter-1-20251031164911-219g164"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-2-20251031164911-jzincuj.md",
+      "slug": "linux-chapter-2-20251031164911-jzincuj-96a42044",
+      "published": "2026-04-30T13:47:00.557Z",
+      "title": "Chapter-2-20251031164911-jzincuj"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-3-20251031164911-jhsl3g2.md",
+      "slug": "linux-objdump-p-init-b5fe1c06",
+      "published": "2026-04-30T13:47:00.578Z",
+      "title": "objdump -p _init"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-4-20251031164911-hyuf5th.md",
+      "slug": "linux-chapter-4-20251031164911-hyuf5th-f6965873",
+      "published": "2026-04-30T05:06:55.509Z",
+      "title": "Chapter-4-20251031164911-hyuf5th"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-5-20251031164911-o82uiuj.md",
+      "slug": "linux-chapter-5-20251031164911-o82uiuj-165b2aa6",
+      "published": "2026-04-30T05:06:55.511Z",
+      "title": "Chapter-5-20251031164911-o82uiuj"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-6-20251031164911-88r7umf.md",
+      "slug": "linux-chapter-6-20251031164911-88r7umf-10bf745d",
+      "published": "2026-04-30T13:47:00.592Z",
+      "title": "Chapter-6-20251031164911-88r7umf"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-7-20251031164911-j5nj1xd.md",
+      "slug": "linux-chapter-7-20251031164911-j5nj1xd-27987fc1",
+      "published": "2026-04-30T13:47:00.598Z",
+      "title": "Chapter-7-20251031164911-j5nj1xd"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-8-20251031164911-p5edap1.md",
+      "slug": "linux-chapter-8-20251031164911-p5edap1-4dc1a22c",
+      "published": "2026-04-30T13:47:00.611Z",
+      "title": "Chapter-8-20251031164911-p5edap1"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/assets/Chapter-9-20251031164911-z3bfug8.md",
+      "slug": "linux-chapter-9-20251031164911-z3bfug8-02f6ee45",
+      "published": "2026-04-30T05:06:55.519Z",
+      "title": "Chapter-9-20251031164911-z3bfug8"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-1.md",
+      "slug": "linux-chapter-1-9bbaa6c4",
+      "published": "2026-04-30T13:47:00.470Z",
+      "title": "Chapter-1"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-2.md",
+      "slug": "linux-chapter-2-e6a347ff",
+      "published": "2026-04-30T13:47:00.481Z",
+      "title": "Chapter-2"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-3.md",
+      "slug": "linux-chapter-3-b11a6012",
+      "published": "2026-05-01T02:22:53.910Z",
+      "title": "Chapter-3"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-4.md",
+      "slug": "linux-chapter-4-ad5debef",
+      "published": "2026-04-30T05:06:55.490Z",
+      "title": "Chapter-4"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-5.md",
+      "slug": "linux-chapter-5-38681b41",
+      "published": "2026-04-30T05:06:55.491Z",
+      "title": "Chapter-5"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-6.md",
+      "slug": "linux-chapter-6-226a63a0",
+      "published": "2026-04-30T13:47:00.511Z",
+      "title": "Chapter-6"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-7.md",
+      "slug": "linux-chapter-7-ba5bece3",
+      "published": "2026-04-30T13:47:00.519Z",
+      "title": "Chapter-7"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-8.md",
+      "slug": "linux-chapter-8-bc210b8e",
+      "published": "2026-04-30T13:47:00.530Z",
+      "title": "Chapter-8"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/Chapter-9.md",
+      "slug": "linux-chapter-9-b2b94b87",
+      "published": "2026-04-30T05:06:55.501Z",
+      "title": "Chapter-9"
+    },
+    {
+      "sourcePath": "Linux/xv6/xv6-riscv-book-Chinese/README.md",
+      "slug": "linux-readme-105b3db4",
+      "published": "2026-04-30T06:56:23.942Z",
+      "title": "README"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/[DMA]dma-buf机制介绍.md",
+      "slug": "embedded-dma-dma-buf-ji-zhi-jie-shao-f3bd3d8a",
+      "published": "2026-06-21T07:47:00.858Z",
+      "title": "[DMA]dma-buf机制介绍"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/阶段2-核心改动详解.md",
+      "slug": "embedded-jie-duan-2-he-xin-gai-dong-xiang-jie-ying-bian-tui-liu-di-yan-chi-zhen-l-dde02dc9",
+      "published": "2026-06-12T00:25:33.694Z",
+      "title": "阶段2 核心改动详解（硬编 + 推流 + 低延迟 + 真零拷贝）"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/阶段3-多路并发与真零拷贝.md",
+      "slug": "embedded-jie-duan-3-duo-lu-bing-fa-npu-san-he-bang-he-zhen-ling-kao-bei-gai-dong-9fd6b82a",
+      "published": "2026-06-12T00:25:33.714Z",
+      "title": "阶段3：多路并发 + NPU 三核绑核 + 真零拷贝（改动1）"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/选做-进阶加分项.md",
+      "slug": "embedded-xuan-zuo-jin-jie-jia-fen-xiang-776af39d",
+      "published": "2026-06-12T00:25:33.756Z",
+      "title": "选做 · 进阶加分项"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/一张图搞懂mmap实现原理（通俗易懂）.md",
+      "slug": "embedded-yi-zhang-tu-gao-dong-mmap-shi-xian-yuan-li-tong-su-yi-dong-78645fb5",
+      "published": "2026-06-21T05:04:04.394Z",
+      "title": "一张图搞懂mmap实现原理（通俗易懂）"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/IO多路复用——深入浅出理解select、poll、epoll的实现.md",
+      "slug": "embedded-io-duo-lu-fu-yong-shen-ru-qian-chu-li-jie-select-poll-epoll-de-shi-xian-8c06dc9c",
+      "published": "2026-06-21T14:09:35.801Z",
+      "title": "IO多路复用——深入浅出理解select、poll、epoll的实现"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/v4l2_api基本使用流程_-_V4l2学习笔记.md",
+      "slug": "embedded-v4l2-api-ji-ben-shi-yong-liu-cheng-v4l2-xue-xi-bi-ji-acd234e1",
+      "published": "2026-06-24T16:06:13.640Z",
+      "title": "v4l2_api基本使用流程_-_V4l2学习笔记"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/yolo26_gateway-代码精讲.md",
+      "slug": "embedded-yolo26-gateway-cpp-zhu-duan-jing-jiang-a655546d",
+      "published": "2026-06-12T00:25:33.998Z",
+      "title": "`yolo26_gateway.cpp` 逐段精讲"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/yolov5_camera_rtsp_cpu_draw_multi-代码精讲.md",
+      "slug": "embedded-yolov5-camera-rtsp-cpu-draw-multi-cpp-zhu-duan-jing-jiang-1afa71dd",
+      "published": "2026-06-20T06:58:37.647Z",
+      "title": "`yolov5_camera_rtsp_cpu_draw_multi.cpp` 逐段精讲"
+    },
+    {
+      "sourcePath": "rk3588vedio推流/yolov5_camera_rtsp_v4l2_osd-代码精讲.md",
+      "slug": "embedded-yolov5-camera-rtsp-v4l2-osd-cpp-dai-ma-jing-jiang-4719872d",
+      "published": "2026-06-20T15:39:44.696Z",
+      "title": "`yolov5_camera_rtsp_v4l2_osd.cpp` 代码精讲"
+    }
+  ]
+}

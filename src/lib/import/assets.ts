@@ -3,6 +3,16 @@ import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import path from "node:path";
 import type { ImportDiagnostic } from "./types";
 
+const BROWSER_IMAGE_EXTENSIONS = new Set([
+  ".avif",
+  ".gif",
+  ".jpeg",
+  ".jpg",
+  ".png",
+  ".svg",
+  ".webp",
+]);
+
 export type AssetIndex = Map<string, string[]>;
 
 export interface AssetCopy {
@@ -98,6 +108,16 @@ function rewriteReference(
   const resolved = resolveLocalImage(target, obsidian, context);
   if (resolved.kind !== "resolved") {
     addDiagnostic(state, context, resolved.code, target, resolved.message);
+    return missingImage(target);
+  }
+  if (!BROWSER_IMAGE_EXTENSIONS.has(path.extname(resolved.path).toLowerCase())) {
+    addDiagnostic(
+      state,
+      context,
+      "unsupported-image-format",
+      target,
+      "Image format is not supported by the browser publishing pipeline.",
+    );
     return missingImage(target);
   }
   const asset = createAssetCopy(resolved.path, context.articleSlug);
