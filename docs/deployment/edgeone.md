@@ -58,13 +58,17 @@ git push
 
 ## 四、日常发布
 
-1. 在 Obsidian 中编辑 `posts/` 下的 Markdown。
-2. 本地执行 `npm run dev` 预览。
-3. 执行 `npm run verify`。
-4. 提交并推送 Git。
-5. EdgeOne 检测到新提交后自动重新构建。
+1. 在 Obsidian 中编辑已批准的技术目录，或直接编辑 `posts/` 下的 Markdown。
+2. 如果修改的是 Vault 技术目录，执行 `npm run import:notes`。
+3. 查看 `reports/import-report.md`，确认没有误收私人内容，并处理需要关注的来源、缺图和链接提示。
+4. 本地执行 `npm run dev` 预览。
+5. 执行 `npm run verify`。
+6. 使用明确路径执行 `git add`，提交并推送 Git；不要执行 `git add .`，以免把整个 Vault 上传。
+7. EdgeOne 检测到新提交后自动重新构建。
 
 你不需要手动上传 `dist`，也不要把 `dist` 提交到 Git。
+
+当前批量导入的目录和排除文件由根目录 `import-notes.config.ts` 控制。发布集合只包含生成后的 `posts/imported/` 与 `public/attachments/imported/`，原始 Obsidian 目录和 `.obsidian/` 不会进入仓库。
 
 ## 排错
 
@@ -72,6 +76,7 @@ git push
 - 页面没有新文章：确认 `draft` 为 `false`，日期和分类字段格式正确。
 - 背景不显示：确认图片在 `public/backgrounds/`，配置路径以 `/backgrounds/` 开头。
 - 搜索没有结果：确认 EdgeOne 执行的是 `npm run build`，而不是单独执行 `astro build`。
+- 导入检查提示漂移：重新执行 `npm run import:notes`，检查报告后再运行 `npm run verify`。
 - 部署后链接不完整：确认 `siteUrl` 使用完整 `https://` 地址且末尾没有多余路径。
 
 ## 官方参考
