@@ -24,6 +24,7 @@
     "katex": "latest",
     "mermaid": "latest",
     "pagefind": "latest",
+    "pinyin-pro": "^3.28.1",
     "rehype-katex": "latest",
     "remark-gfm": "latest",
     "remark-math": "latest",
