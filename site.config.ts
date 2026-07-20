@@ -4,6 +4,7 @@ export const siteConfig = parseSiteConfig({
   title: "Komoribi Notes",
   description: "记录 Linux、嵌入式开发与 AI 的学习和实践",
   author: "Komoribi",
+  siteUrl: "https://komorebi-s-blog-dpfeoudxcxe7.edgeone.dev",
   background: {
     image: "/backgrounds/blog-background.png",
     position: {
