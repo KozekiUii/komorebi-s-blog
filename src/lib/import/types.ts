@@ -33,6 +33,27 @@ export interface ImportManifestEntry {
   title: string;
 }
 
+export interface ImportManifest {
+  version: 1;
+  entries: ImportManifestEntry[];
+}
+
+export interface ImportedArticleReport {
+  sourcePath: string;
+  slug: string;
+  category: ImportCategory;
+  provenance: Provenance;
+  localAssets: number;
+  remoteUrls: string[];
+  diagnostics: ImportDiagnostic[];
+}
+
+export interface ImportReport {
+  version: 1;
+  generatedAt: string;
+  articles: ImportedArticleReport[];
+}
+
 export interface ImportedMetadata {
   title: string;
   description: string;
