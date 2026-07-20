@@ -54,7 +54,7 @@ function inspectReferences(
   attachmentsDirectory: string,
   diagnostics: ContentDiagnostic[],
 ): void {
-  for (const match of content.matchAll(/(!)?\[\[([^\]]+)\]\]/g)) {
+  for (const match of content.matchAll(/(!)?\[\[([^\]]+)\]\](?!\()/g)) {
     if (match[1]) {
       inspectAttachment(file, match[2], attachmentsDirectory, diagnostics);
       continue;

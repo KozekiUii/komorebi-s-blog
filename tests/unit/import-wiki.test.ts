@@ -36,4 +36,37 @@ describe("imported Wiki links", () => {
     expect(result.markdown).toContain("正文 中断");
     expect(result.diagnostics.map(({ code }) => code)).toEqual(["ambiguous-wiki-target"]);
   });
+
+  it("repairs a new language fence opened before the previous fence closes", () => {
+    const index = createImportWikiIndex([
+      { title: "设备树", slug: "embedded-device-tree-a1b2c3d4" },
+    ]);
+    const source = "```cpp\nint value;\n```python\nprint('ok')\n```\n\n## 关联笔记\n\n[[设备树]]";
+    const result = rewriteWikiLinks(source, index, "C++/示例.md");
+
+    expect(result.markdown).toContain("int value;\n```\n```python");
+    expect(result.markdown).toContain("[设备树](/posts/embedded-device-tree-a1b2c3d4/)");
+  });
+
+  it("closes a malformed fence before the standard related-notes section", () => {
+    const index = createImportWikiIndex([
+      { title: "设备树", slug: "embedded-device-tree-a1b2c3d4" },
+    ]);
+    const source = "```text\nexample\n\n## 关联笔记\n\n[[设备树]]";
+    const result = rewriteWikiLinks(source, index, "Linux/示例.md");
+
+    expect(result.markdown).toContain("example\n\n```\n\n## 关联笔记");
+    expect(result.markdown).toContain("[设备树](/posts/embedded-device-tree-a1b2c3d4/)");
+  });
+
+  it("preserves bracketed Markdown footnote links", () => {
+    const result = rewriteWikiLinks(
+      "调用规则见 [[2]](#ftn2)。",
+      createImportWikiIndex([]),
+      "Linux/章节.md",
+    );
+
+    expect(result.markdown).toBe("调用规则见 [[2]](#ftn2)。");
+    expect(result.diagnostics).toEqual([]);
+  });
 });

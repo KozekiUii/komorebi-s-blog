@@ -32,7 +32,15 @@ export function rewriteWikiLinks(
   let inFence = false;
   const lines = markdown.split(/(\r?\n)/u);
   const rewritten = lines.map((line) => {
-    if (/^\s*```/u.test(line)) {
+    if (inFence && /^##\s+关联笔记\s*$/u.test(line)) {
+      inFence = false;
+      return `\`\`\`\n\n${line}`;
+    }
+    const fence = line.match(/^(\s*)```(\S*)/u);
+    if (fence && inFence && fence[2]) {
+      return `${fence[1]}\`\`\`\n${line}`;
+    }
+    if (fence) {
       inFence = !inFence;
       return line;
     }
@@ -62,7 +70,7 @@ function rewriteText(
   sourcePath: string,
   diagnostics: ImportDiagnostic[],
 ): string {
-  return text.replace(/(^|[^!])\[\[([^\]]+)\]\]/gu, (_match, prefix: string, reference: string) => {
+  return text.replace(/(^|[^!])\[\[([^\]]+)\]\](?!\()/gu, (_match, prefix: string, reference: string) => {
     const [rawTarget, rawAlias] = reference.split("|", 2);
     const [rawTitle, heading] = rawTarget.split("#", 2);
     const title = rawTitle.trim();
