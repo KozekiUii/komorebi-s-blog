@@ -1,18 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/pages.css";
+
+const examples = ["设备树", "mmap", "推理"];
 ---
 
 <BaseLayout title="搜索" description="在公开技术笔记中进行全文搜索。">
   <section class="search-panel glass-panel" data-pagefind-ignore>
     <header class="page-heading">
+      <div class="eyebrow">FIND / FULL TEXT</div>
       <h1>搜索文章</h1>
-      <p>输入标题、标签或正文中的关键词。</p>
+      <p>在公开笔记的标题、标签和正文中查找。试试某个接口、函数名，或你正在解决的问题。</p>
     </header>
-    <label for="search-input">搜索文章</label>
-    <input id="search-input" type="search" autocomplete="off" placeholder="例如：设备树" />
+    <form class="article-search" action="/search/" method="get" role="search" aria-label="笔记全文搜索">
+      <label for="search-input">搜索文章</label>
+      <div class="search-field">
+        <input id="search-input" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="例如：设备树" aria-describedby="search-status" />
+        <button type="submit">搜索</button>
+      </div>
+    </form>
+    <div class="search-examples" aria-label="示例关键词">
+      <span>试试</span>
+      {examples.map((term) => <a href={`/search/?q=${encodeURIComponent(term)}`}>{term}</a>)}
+    </div>
     <p id="search-status" class="search-status" role="status">输入至少两个字符开始搜索。</p>
     <div id="search-results" class="search-results"></div>
+    <noscript><p>全文搜索需要 JavaScript。也可以直接查看 <a href="/archive/">文章归档</a>。</p></noscript>
   </section>
   <script src="../scripts/search.ts"></script>
 </BaseLayout>

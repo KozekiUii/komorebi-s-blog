@@ -13,19 +13,34 @@ const { headings } = Astro.props;
 const visibleHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
-<nav class="article-toc glass-panel" aria-label="文章目录">
-  <h2>目录</h2>
-  {
-    visibleHeadings.length ? (
-      <ol>
-        {visibleHeadings.map((heading) => (
-          <li class:list={{ nested: heading.depth === 3 }}>
-            <a href={`#${heading.slug}`}>{heading.text}</a>
-          </li>
-        ))}
-      </ol>
-    ) : (
-      <p>这篇笔记没有分节。</p>
-    )
-  }
-</nav>
+<aside class="article-toc">
+  <details open data-contents>
+    <summary><span class="eyebrow">ON THIS PAGE</span><strong>文章目录</strong></summary>
+    <nav aria-label="文章目录">
+      {
+        visibleHeadings.length ? (
+          <ol>
+            {visibleHeadings.map((heading) => (
+              <li class:list={{ nested: heading.depth === 3 }}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p>这篇笔记没有分节。</p>
+        )
+      }
+    </nav>
+  </details>
+</aside>
+
+<script>
+  const narrow = matchMedia("(max-width: 880px)");
+  const contents = document.querySelector<HTMLDetailsElement>("details[data-contents]");
+  const setInitial = () => { if (contents) contents.open = !narrow.matches; };
+  setInitial();
+  narrow.addEventListener("change", setInitial);
+  contents?.addEventListener("click", (event) => {
+    if (narrow.matches && event.target instanceof Element && event.target.closest("a")) contents.open = false;
+  });
+</script>

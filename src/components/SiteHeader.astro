@@ -2,27 +2,63 @@
 import { siteConfig } from "../../site.config";
 
 const links = [
-  { href: "/", label: "笔记" },
+  { href: "/", label: "首页" },
   { href: "/categories/linux/", label: "Linux" },
   { href: "/categories/embedded/", label: "嵌入式" },
   { href: "/categories/ai/", label: "AI" },
   { href: "/archive/", label: "归档" },
 ];
+const path = Astro.url.pathname;
+const current = (href: string) => path.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined;
 ---
 
-<header class="site-header glass-panel">
-  <nav aria-label="主导航">
-    <a class="site-brand" href="/">{siteConfig.title}</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-brand" href="/" aria-label={`${siteConfig.title} 首页`}>
+      <span class="brand-mark" aria-hidden="true">K</span><span>{siteConfig.title}</span>
+    </a>
     <div class="desktop-nav">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {links.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
     </div>
-    <a class="search-link" href="/search/">搜索</a>
-    <details class="mobile-nav">
-      <summary>菜单</summary>
-      <div>
-        {links.map((link) => <a href={link.href}>{link.label}</a>)}
-        <a href="/search/">搜索</a>
-      </div>
-    </details>
+    <div class="nav-tools">
+      <a class="search-link" href="/search/" aria-current={current("/search/")}>搜索<span class="search-key" aria-hidden="true">/</span></a>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>深色</button>
+      <details class="mobile-nav">
+        <summary>菜单</summary>
+        <div>
+          {links.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+          <a href="/about/" aria-current={current("/about/")}>关于</a>
+        </div>
+      </details>
+    </div>
   </nav>
 </header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
+  const prefersDark = matchMedia("(prefers-color-scheme: dark)");
+  const effective = () => document.documentElement.dataset.theme ?? (prefersDark.matches ? "dark" : "light");
+  const update = () => {
+    if (!button) return;
+    button.hidden = false;
+    button.setAttribute("aria-pressed", String(effective() === "dark"));
+    button.textContent = effective() === "dark" ? "浅色" : "深色";
+  };
+  update();
+  prefersDark.addEventListener("change", update);
+  button?.addEventListener("click", () => {
+    const next = effective() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("komoribi-theme", next); } catch {}
+    update();
+  });
+  document.addEventListener("keydown", (event) => {
+    const target = event.target;
+    if (event.key !== "/" || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (target instanceof Element && target.closest("input, textarea, select, [contenteditable], dialog")) return;
+    const search = document.querySelector<HTMLInputElement>("#search-input");
+    event.preventDefault();
+    if (search) search.focus();
+    else location.assign("/search/");
+  });
+</script>
