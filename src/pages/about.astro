@@ -3,18 +3,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { siteConfig } from "../../site.config";
 import "../styles/pages.css";
 ---
-
 <BaseLayout title="关于本站" description="博客的写作范围与发布方式。">
-  <article class="prose-panel glass-panel">
+  <article class="inner-page narrow-page about">
     <header class="page-heading">
+      <img alt="" src="/favicon.svg" width="56" height="56" />
       <h1>关于本站</h1>
-      <p>{siteConfig.description}</p>
+      <p>{siteConfig.title} 是一本关于 Linux、嵌入式开发和 AI 的工程手记。</p>
     </header>
-    <h2>记录范围</h2>
-    <p>这里主要整理 Linux、嵌入式开发和 AI 方向的学习过程、实验结果与排错记录。</p>
-    <h2>写作方式</h2>
-    <p>文章在本地使用 Obsidian 编写，通过 Git 管理版本。推送后由 Astro 和 EdgeOne 自动构建静态页面。</p>
-    <h2>内容说明</h2>
-    <p>示例文章用于验证博客功能，后续会逐步替换为真实技术笔记。临时背景图片在正式公开前需要确认使用授权。</p>
+    <h2>笔记里有什么？</h2>
+    <p>从 <a href="/categories/linux/">Linux 内核和系统调用</a>、<a href="/categories/embedded/">设备树与驱动</a>，到 <a href="/categories/ai/">模型的训练和部署</a>，这里整理了学习笔记、实验过程和调试记录。</p>
+    <h2>从哪里开始？</h2>
+    <p>可以从 <a href="/archive/">文章归档</a> 按月份浏览，也可以按下 <kbd>/</kbd>，<a href="/search/">搜索</a> 一个函数名或问题。想跟进新文章，可以订阅 <a href="/rss.xml">RSS</a>。</p>
+    <h2>关于写作</h2>
+    <p>笔记在 Obsidian 中整理，用 Git 管理版本，再由 Astro 生成静态网页。转载整理的内容保留了原文中的来源说明。</p>
   </article>
 </BaseLayout>

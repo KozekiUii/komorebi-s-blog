@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import type { ArticleRecord } from "../lib/content/types";
 
 interface Props {
@@ -16,7 +17,7 @@ const { posts } = Astro.props;
         {posts.map((post) => (
           <a href={`/posts/${post.data.slug}/`}>
             <strong>{post.data.title}</strong>
-            <span>{post.data.description}</span>
+            <Icon name="next" />
           </a>
         ))}
       </div>

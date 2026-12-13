@@ -1,5 +1,4 @@
 ---
-import "katex/dist/katex.min.css";
 import "../styles/editorial.css";
 import { siteConfig } from "../../site.config";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -42,7 +41,7 @@ const rootStyle = [
   <body>
     <a class="skip-link" href="#content">跳到正文</a>
     <SiteHeader />
-    <main id="content" class="site-main">
+    <main id="content" tabindex="-1" class="site-main">
       <slot />
     </main>
     <footer class="site-footer">

@@ -1,8 +1,12 @@
 ---
+import "katex/dist/katex.min.css";
+import "../styles/article.css";
+import { readableSummary } from "../lib/content/summary";
 import BaseLayout from "./BaseLayout.astro";
 import ArticleMeta from "../components/ArticleMeta.astro";
 import RelatedPosts from "../components/RelatedPosts.astro";
 import TableOfContents from "../components/TableOfContents.astro";
+import { categoryLabels } from "../lib/content/types";
 import type { ArticleData, ArticleRecord } from "../lib/content/types";
 
 interface Heading {
@@ -21,28 +25,37 @@ interface Props {
 }
 
 const { data, headings, readingMinutes, related, previous, next } = Astro.props;
+const summary = readableSummary(data.description);
+const subtopics = headings
+  .filter(({ depth, text }) => depth === 2 && text !== data.title && text.length > 2 && text.length <= 24)
+  .map(({ text }) => text.replace(/[\u200b：:]+$/g, "").trim())
+  .filter(text => !/[<>{}|]/.test(text) && !/^(前言|目录|相关笔记|关联笔记|参考资料)$/.test(text))
+  .slice(0, 3);
+const stamp = new Intl.DateTimeFormat("zh-CN", { dateStyle: "long", timeZone: "Asia/Shanghai" })
+  .format(data.updated ?? data.published);
+const preview = summary || [categoryLabels[data.category], stamp, "约 " + readingMinutes + " 分钟", ...subtopics].join(" · ");
 ---
 
-<BaseLayout title={data.title} description={data.description}>
+<BaseLayout title={data.title} description={preview}>
   <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
   <div class="article-grid">
-    <article class="article-panel glass-panel" data-pagefind-body>
-      <header class="article-header">
+    <article class="article-panel" data-pagefind-body>
+      <header class="article-header" data-pagefind-meta={summary ? undefined : "description:" + preview}>
         <ArticleMeta data={data} readingMinutes={readingMinutes} />
         <h1>{data.title}</h1>
-        <p>{data.description}</p>
-        <div class="article-tags">
+        {summary && <p data-pagefind-meta="description">{summary}</p>}
+        <div class="chips article-tags">
           {data.tags.map((tag) => <a href={`/tags/${tag}/`}>#{tag}</a>)}
         </div>
       </header>
       <div class="article-content">
         <slot />
       </div>
-      <nav class="article-pagination" aria-label="相邻文章">
-        {previous ? <a href={`/posts/${previous.data.slug}/`}>上一篇：{previous.data.title}</a> : <span />}
-        {next && <a href={`/posts/${next.data.slug}/`}>下一篇：{next.data.title}</a>}
+      <nav data-pagefind-ignore class="article-pagination" aria-label="相邻文章">
+        {previous ? <a href={`/posts/${previous.data.slug}/`}><span>上一篇</span>{previous.data.title}</a> : <span />}
+        {next && <a href={`/posts/${next.data.slug}/`}><span>下一篇</span>{next.data.title}</a>}
       </nav>
-      <RelatedPosts posts={related} />
+      <div data-pagefind-ignore><RelatedPosts posts={related} /></div>
     </article>
     <TableOfContents headings={headings} />
   </div>

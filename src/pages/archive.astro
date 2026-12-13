@@ -7,26 +7,33 @@ import "../styles/pages.css";
 
 const posts = getPublishedPosts(await getCollection("posts"));
 const groups = new Map<string, typeof posts>();
+const month = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", timeZone: "Asia/Shanghai" });
 for (const post of posts) {
-  const date = post.data.updated ?? post.data.published;
-  const key = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long" }).format(date);
+  const key = month.format(post.data.updated ?? post.data.published);
   groups.set(key, [...(groups.get(key) ?? []), post]);
 }
 ---
-
 <BaseLayout title="文章归档" description="按时间查看所有公开技术笔记。">
-  <section class="listing-panel glass-panel">
+  <section class="inner-page">
     <header class="page-heading">
       <h1>文章归档</h1>
-      <p>按最近更新时间整理全部公开笔记。</p>
+      <p>{posts.length} 篇笔记，按最近更新时间排列。</p>
     </header>
-    <div class="archive-groups">
-      {[...groups].map(([period, periodPosts]) => (
-        <section>
-          <h2>{period}</h2>
-          <PostList posts={periodPosts} />
-        </section>
-      ))}
+    <div class="archive-layout">
+      <nav class="month-index" aria-label="按月份跳转">
+        {[...groups].map(([period, entries], index) =>
+          <a href={"#month-" + index}>{period}<span>{entries.length}</span></a>
+        )}
+      </nav>
+      <div class="archive-groups">
+        {[...groups].map(([period, entries], index) => (
+          <section id={"month-" + index}>
+            <h2>{period}</h2>
+            <PostList posts={entries} />
+            <a class="text-link" href="#content">回到月份索引</a>
+          </section>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>

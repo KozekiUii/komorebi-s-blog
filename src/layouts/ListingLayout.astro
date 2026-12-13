@@ -2,7 +2,9 @@
 import "../styles/pages.css";
 import BaseLayout from "./BaseLayout.astro";
 import PostList from "../components/PostList.astro";
+import Icon from "../components/Icon.astro";
 import type { ArticleRecord } from "../lib/content/types";
+import { categoryLabels } from "../lib/content/types";
 
 interface Props {
   title: string;
@@ -10,16 +12,42 @@ interface Props {
   posts: ArticleRecord[];
   emptyMessage?: string;
 }
-
 const { title, description, posts, emptyMessage } = Astro.props;
+const isTag = title.startsWith("#");
+const category = isTag ? undefined : posts[0]?.data.category;
+const intros = {
+  linux: "系统调用、内存管理与内核调试。",
+  embedded: "从设备树、通信接口到板级驱动。",
+  ai: "深度学习、推理指标与本地部署。",
+};
+const summary = category ? intros[category] : description;
+const tags = new Set(posts.flatMap(({ data }) => data.tags).filter(tag => ("#" + tag !== title)));
 ---
 
-<BaseLayout title={title} description={description}>
-  <section class="listing-panel glass-panel">
-    <header class="page-heading">
+<BaseLayout title={title} description={summary}>
+  <section class="inner-page">
+    <header class={"page-heading " + (category || "tag")}>
+      <span class="topic-symbol"><Icon name={category ?? "tag"} /></span>
       <h1>{title}</h1>
-      <p>{description}</p>
+      <p>{posts.length} 篇笔记{category && " · " + summary}</p>
     </header>
-    <PostList posts={posts} emptyMessage={emptyMessage} />
+    <div class="collection-grid">
+      <PostList posts={posts} emptyMessage={emptyMessage} singleTopic={!!category} />
+      <aside aria-label="探索更多笔记">
+        {tags.size > 0 && <>
+          <h2>相关标签</h2>
+          <ul class="chips">{[...tags].map(name =>
+            <li><a href={"/tags/" + encodeURIComponent(name) + "/"}>#{name}</a></li>
+          )}</ul>
+        </>}
+        <h2>更多专题</h2>
+        <nav class="side-links">
+          {Object.entries(categoryLabels).filter(([id]) => id !== category).map(([id, label]) =>
+            <a href={"/categories/" + id + "/"}>{label}<Icon name="next" /></a>
+          )}
+          <a href="/archive/">全部归档<Icon name="next" /></a>
+        </nav>
+      </aside>
+    </div>
   </section>
 </BaseLayout>

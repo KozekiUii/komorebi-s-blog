@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from "../../site.config";
 
+import Icon from "./Icon.astro";
 const links = [
   { href: "/", label: "首页" },
   { href: "/categories/linux/", label: "Linux" },
@@ -15,16 +16,16 @@ const current = (href: string) => path.replace(/\/$/, "") === href.replace(/\/$/
 <header class="site-header">
   <nav class="site-nav" aria-label="主导航">
     <a class="site-brand" href="/" aria-label={`${siteConfig.title} 首页`}>
-      <span class="brand-mark" aria-hidden="true">K</span><span>{siteConfig.title}</span>
+      <img src="/favicon.svg" width="30" height="30" alt="" /><span>{siteConfig.title}</span>
     </a>
     <div class="desktop-nav">
       {links.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
     </div>
     <div class="nav-tools">
-      <a class="search-link" href="/search/" aria-current={current("/search/")}>搜索<span class="search-key" aria-hidden="true">/</span></a>
-      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>深色</button>
+      <a class="search-link" href="/search/" aria-current={current("/search/")} aria-label="搜索" title="搜索 (/)" aria-keyshortcuts="/"><Icon name="search" /><span>搜索</span><kbd aria-hidden="true">/</kbd></a>
+      <button type="button" class="theme-toggle" aria-label="深色模式" aria-pressed="false" hidden><Icon name="moon" /><Icon name="sun" /></button>
       <details class="mobile-nav">
-        <summary>菜单</summary>
+        <summary aria-label="菜单"><Icon name="menu" /><Icon name="close" /></summary>
         <div>
           {links.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
           <a href="/about/" aria-current={current("/about/")}>关于</a>
@@ -42,7 +43,7 @@ const current = (href: string) => path.replace(/\/$/, "") === href.replace(/\/$/
     if (!button) return;
     button.hidden = false;
     button.setAttribute("aria-pressed", String(effective() === "dark"));
-    button.textContent = effective() === "dark" ? "浅色" : "深色";
+    button.title = effective() === "dark" ? "切换到浅色" : "切换到深色";
   };
   update();
   prefersDark.addEventListener("change", update);
@@ -52,11 +53,22 @@ const current = (href: string) => path.replace(/\/$/, "") === href.replace(/\/$/
     try { localStorage.setItem("komoribi-theme", next); } catch {}
     update();
   });
+  const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+  const dismissMenu = (event: Event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  };
+  document.addEventListener("click", dismissMenu);
+  document.addEventListener("focusin", dismissMenu);
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+      return;
+    }
     const target = event.target;
     if (event.key !== "/" || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (target instanceof Element && target.closest("input, textarea, select, [contenteditable], dialog")) return;
-    const search = document.querySelector<HTMLInputElement>("#search-input");
+    const search = document.querySelector<HTMLInputElement>("#search-input, #hero-query");
     event.preventDefault();
     if (search) search.focus();
     else location.assign("/search/");

@@ -1,0 +1,23 @@
+---
+const paths = {
+  search: "M20.5 20.5 16 16 M18 10.8a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 1 1 14.4 0",
+  moon: "M20.6 14.8A9 9 0 0 1 9.2 3.4a9 9 0 1 0 11.4 11.4Z",
+  sun: "M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+  menu: "M4 8h16M4 16h16",
+  close: "M5 5l14 14M5 19 19 5",
+  next: "m9 5 7 7-7 7",
+  down: "m5 9 7 7 7-7",
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  up: "M12 20V4m-7 7 7-7 7 7",
+  linux: "M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm2.5 5 3 3-3 3m5 0H17",
+  embedded: "M7 5h10q2 0 2 2v10q0 2-2 2H7q-2 0-2-2V7q0-2 2-2Zm2 4h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+  ai: "M12 3 3 8v9l9 5 9-5V8ZM3 8l9 5 9-5m-9 5v9M7.5 5.5l9 5m-9 0 9-5",
+  tag: "M4 3h8l9 9-9 9-9-9V4q0-1 1-1ZM8.5 7.5a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
+  list: "M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11",
+};
+interface Props { name: keyof typeof paths }
+const { name } = Astro.props;
+---
+<svg class={"icon icon-" + name} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]}/>
+</svg>

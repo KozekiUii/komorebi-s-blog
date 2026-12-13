@@ -12,7 +12,7 @@
     "check": "astro check && npm run check:content",
     "check:content": "tsx scripts/check-content.ts",
     "prebuild": "tsx scripts/sync-attachments.ts",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist && node scripts/build-search-cards.mjs",
     "preview": "astro preview",
     "test:e2e": "playwright test",
     "verify": "npm run test -- --run && npm run check:imports && npm run check && npm run build && npm run test:e2e"
